@@ -1,0 +1,26 @@
+{
+  "network": "ethereum",
+  "status": "prod",
+  "versions": {
+    "schema": "4.0.0",
+    "subgraph": "1.5.0",
+    "methodology": "1.0.0"
+  },
+  "files": {
+    "template": "nftxV3Template.yaml"
+  },
+  "options": {
+    "prepare:yaml": true,
+    "prepare:constants": true
+  },
+  "services": {
+    "hosted-service": {
+      "slug": "nftx-v3-uniswap-goerli",
+      "query-id": "nftx-v3-uniswap-goerli"
+    }
+  },
+  "protocol": "nftx-v3",
+  "base": "uniswap-v3-forks",
+  "schema": "dex-amm",
+  "deployment": "nftx-v3-goerli"
+}

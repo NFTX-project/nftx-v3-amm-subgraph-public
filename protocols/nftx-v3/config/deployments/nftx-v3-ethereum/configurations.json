@@ -1,0 +1,13 @@
+{
+  "network": "mainnet",
+  "factoryAddress": "0xa70e10beB02fF9a44007D9D3695d4b96003db101",
+  "factoryAddressStartBlock": 18755000,
+  "nonFungiblePositionManagerAddress": "0xb38b19B06D96f1C0A3bC3a1478613ba91f072fda",
+  "nonFungiblePositionManagerAddressStartBlock": 18755000,
+  "nonFungiblePositionManagerAddress2": "0x26387fcA3692FCac1C1e8E4E2B22A6CF0d4b71bF",
+  "nonFungiblePositionManagerAddressStartBlock2": 18755000,
+  "deployment": "UNISWAP_V3_ETHEREUM",
+  "graftEnabled": false,
+  "subgraphId": "null",
+  "graftStartBlock": null
+}

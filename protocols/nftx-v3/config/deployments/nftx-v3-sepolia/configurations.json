@@ -1,0 +1,13 @@
+{
+  "network": "sepolia",
+  "factoryAddress": "0xdd2dce9c403f93c10af1846543870d065419e70b",
+  "factoryAddressStartBlock": 4291367,
+  "nonFungiblePositionManagerAddress": "0x55bdc76262b1e6e791d0636a0bc61cee23cdfa87",
+  "nonFungiblePositionManagerAddressStartBlock": 4291367,
+  "nonFungiblePositionManagerAddress2": "0xa9bcc1e29d3460177875f68fdcc0264d22c40bf0",
+  "nonFungiblePositionManagerAddressStartBlock2": 4925850,
+  "deployment": "NFTX_V3_SEPOLIA",
+  "graftEnabled": false,
+  "subgraphId": "null",
+  "graftStartBlock": null
+}

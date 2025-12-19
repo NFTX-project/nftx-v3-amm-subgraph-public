@@ -1,0 +1,11 @@
+{
+  "network": "goerli",
+  "factoryAddress": "0xf25081B098c5929A26F562aa2502795fE89BC73f",
+  "factoryAddressStartBlock": 9539203,
+  "nonFungiblePositionManagerAddress": "0xaEC6537206e8e590603399c714c39947680f1181",
+  "nonFungiblePositionManagerAddressStartBlock": 9539206,
+  "deployment": "NFTX_V3_GOERLI",
+  "graftEnabled": false,
+  "subgraphId": "null",
+  "graftStartBlock": null
+}

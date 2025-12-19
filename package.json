@@ -1,0 +1,14 @@
+{
+  "name": "uniswap-v3-alt",
+  "license": "MIT",
+  "scripts": {
+    "codegen": "graph codegen",
+    "deploy-hosted-sepolia": "graph deploy --product hosted-service nftx-project/nftx-v3-amm-sepolia",
+    "deploy-hosted-mainnet": "graph deploy --product hosted-service nftx-project/nftx-v3-amm-mainnet",
+    "prepare:constants": "mustache protocols/${npm_config_protocol}/config/deployments/${npm_config_id}/configurations.json configurations/configure.mustache > configurations/configure.ts"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "0.48.0",
+    "@graphprotocol/graph-ts": "0.29.1"
+  }
+}

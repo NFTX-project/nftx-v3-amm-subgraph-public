@@ -1,0 +1,152 @@
+specVersion: 0.0.5
+repository: https://github.com/NFTX-project/nftx-v3-amm-subgraph
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: Factory
+    network: sepolia
+    source:
+      address: "0xdd2dce9c403f93c10af1846543870d065419e70b"
+      abi: Factory
+      startBlock: 4291367
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/mappings/factory.ts
+      entities:
+        - Token
+        - DexAmmProtocol
+        - LiquidityPool
+        - Protocol
+        - _PricesUSD
+        - _TokenTracker
+        - _LiquidityPoolAmount
+      abis:
+        - name: Pool
+          file: ./abis/nftx-v3/Pool.json
+        - name: Factory
+          file: ./abis/nftx-v3/Factory.json
+        - name: TickLens
+          file: ./abis/nftx-v3/TickLens.json
+        - name: ERC20
+          file: ./abis/ERC20.json
+        - name: ERC20SymbolBytes
+          file: ./abis/ERC20SymbolBytes.json
+        - name: ERC20NameBytes
+          file: ./abis/ERC20NameBytes.json
+      eventHandlers:
+        - event: PoolCreated(indexed address,indexed address,indexed uint24,int24,address)
+          handler: handlePoolCreated
+
+  - kind: ethereum/contract
+    name: NonFungiblePositionManager
+    network: sepolia
+    source:
+      address: "0x55bdc76262b1e6e791d0636a0bc61cee23cdfa87"
+      abi: NonFungiblePositionManager
+      startBlock: 4291370
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/mappings/positionManager.ts
+      entities:
+        - Position
+      abis:
+        - name: pool
+          file: ./abis/nftx-v3/Pool.json
+        - name: Factory
+          file: ./abis/nftx-v3/Factory.json
+        - name: NonFungiblePositionManager
+          file: ./abis/nftx-v3/NonFungiblePositionManager.json
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: IncreaseLiquidity(indexed uint256,uint128,uint256,uint256)
+          handler: handleIncreaseLiquidity
+        - event: DecreaseLiquidity(indexed uint256,uint128,uint256,uint256)
+          handler: handleDecreaseLiquidity
+        - event: Transfer(indexed address,indexed address,indexed uint256)
+          handler: handleTransfer
+  - kind: ethereum/contract
+    name: NonFungiblePositionManager2
+    network: sepolia
+    source:
+      address: "0xa9bcc1e29d3460177875f68fdcc0264d22c40bf0"
+      abi: NonFungiblePositionManager
+      startBlock: 4925850
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/mappings/positionManager.ts
+      entities:
+        - Position
+      abis:
+        - name: pool
+          file: ./abis/nftx-v3/Pool.json
+        - name: Factory
+          file: ./abis/nftx-v3/Factory.json
+        - name: NonFungiblePositionManager
+          file: ./abis/nftx-v3/NonFungiblePositionManager.json
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: IncreaseLiquidity(indexed uint256,uint128,uint256,uint256)
+          handler: handleIncreaseLiquidity
+        - event: DecreaseLiquidity(indexed uint256,uint128,uint256,uint256)
+          handler: handleDecreaseLiquidity
+        - event: Transfer(indexed address,indexed address,indexed uint256)
+          handler: handleTransfer
+
+templates:
+  - kind: ethereum/contract
+    name: Pool
+    network: sepolia
+    source:
+      abi: Pool
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/mappings/core.ts
+      entities:
+        - LiqudityPool
+        - Token
+        - Deposit
+        - Withdraw
+        - Swap
+        - LiquidityPool
+        - DexAmmProtocol
+        - Token
+        - UsageMetricsDailySnapshot
+        - FinancialsDailySnapshot
+        - PoolDailySnapshot
+        - _PricesUSD
+        - _Account
+        - _DailyActiveAccount
+        - _TokenTracker
+        - _LiquidityPoolAmount
+      abis:
+        - name: Pool
+          file: ./abis/nftx-v3/Pool.json
+        - name: Factory
+          file: ./abis/nftx-v3/Factory.json
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: Initialize(uint160,int24)
+          handler: handleInitialize
+        - event: Collect(indexed address,address,indexed int24,indexed int24,uint128,uint128)
+          handler: handleCollectPool
+        - event: Swap(indexed address,indexed address,int256,int256,uint160,uint128,int24)
+          handler: handleSwap
+        - event: Mint(address,indexed address,indexed int24,indexed int24,uint128,uint256,uint256)
+          handler: handleMint
+        - event: Burn(indexed address,indexed int24,indexed int24,uint128,uint256,uint256)
+          handler: handleBurn
+        - event: SetFeeProtocol(uint8,uint8,uint8,uint8)
+          handler: handleSetFeeProtocol 
+
